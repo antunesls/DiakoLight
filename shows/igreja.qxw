@@ -4265,28 +4265,28 @@
     <SpeedDial Caption="Velocidade (aba Efeitos)" ID="247">
      <WindowState Visible="True" X="10" Y="45" Width="300" Height="180"/>
      <Visibility>644</Visibility>
-     <Time>1000</Time>
+     <Time>250</Time>
      <AbsoluteValue Minimum="0" Maximum="10000"/>
-     <Function FadeIn="0" FadeOut="0" Duration="3">181</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">183</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">185</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">187</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">189</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="4">191</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">193</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">194</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="3">195</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="4">196</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">197</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">198</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">199</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="2">200</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="4">201</Function>
-     <Function FadeIn="0" FadeOut="0" Duration="4">202</Function>
-     <Function FadeIn="7" FadeOut="0" Duration="8">212</Function>
-     <Function FadeIn="7" FadeOut="0" Duration="8">213</Function>
-     <Function FadeIn="7" FadeOut="0" Duration="8">214</Function>
-     <Function FadeIn="7" FadeOut="0" Duration="8">215</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="5">181</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">183</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">185</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">187</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">189</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="6">191</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">193</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">194</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="5">195</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="6">196</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">197</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">198</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">199</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="4">200</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="6">201</Function>
+     <Function FadeIn="0" FadeOut="0" Duration="6">202</Function>
+     <Function FadeIn="9" FadeOut="0" Duration="10">212</Function>
+     <Function FadeIn="9" FadeOut="0" Duration="10">213</Function>
+     <Function FadeIn="9" FadeOut="0" Duration="10">214</Function>
+     <Function FadeIn="9" FadeOut="0" Duration="10">215</Function>
     </SpeedDial>
     <Button Caption="Parar tudo (Efeitos)" ID="248">
      <WindowState Visible="True" X="10" Y="240" Width="150" Height="90"/>
