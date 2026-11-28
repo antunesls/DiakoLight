@@ -13,8 +13,8 @@ android {
         applicationId = "com.diakolight"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "2026.11.18"
+        versionCode = 8
+        versionName = "2026.11.28"
     }
 
     buildTypes {
