@@ -988,7 +988,8 @@ bool App::loadWorkspace(const QString &fileName)
     /* Warn the connected clients before dropping everything */
     m_networkManager->notifyProjectChanging();
 
-    m_contextManager->resetContexts();
+    /* Do not rebuild the previews from the project being dropped */
+    m_contextManager->resetContexts(false);
 
     /* Clear existing document data */
     clearDocument();
@@ -1039,7 +1040,8 @@ void App::slotLoadDocFromMemory(QByteArray &xmlData)
     if (xmlData.isEmpty())
         return;
 
-    m_contextManager->resetContexts();
+    /* Do not rebuild the previews from the project being dropped */
+    m_contextManager->resetContexts(false);
 
     /* Clear existing document data */
     clearDocument();
@@ -1091,7 +1093,7 @@ void App::slotClearDocFromNetwork()
     /* Same teardown performed before loading a project: drop the view items
      * and the Virtual Console contents while the Doc is still populated,
      * so nothing keeps a reference to what is about to be deleted */
-    m_contextManager->resetContexts();
+    m_contextManager->resetContexts(false);
     clearDocument();
     setDocLoaded(false);
 }

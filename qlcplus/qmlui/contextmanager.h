@@ -138,8 +138,12 @@ signals:
     void requestFunctionsDeletion();
 
 public slots:
-    /** Resets the data structures and update the currently enabled views */
-    void resetContexts();
+    /** Resets the data structures and update the currently enabled views.
+     *  Pass $refreshViews = false right before the Doc is cleared: rebuilding
+     *  the previews from a project that is about to be dropped is wasted work
+     *  and, in the 3D view, creates Qt3D entities that are destroyed again
+     *  within the same event loop pass, which crashes Qt3DRender */
+    void resetContexts(bool refreshViews = true);
 
     /** Destroys the items of the currently enabled preview views, without
      *  recreating them. To be called before the Doc contents are cleared,

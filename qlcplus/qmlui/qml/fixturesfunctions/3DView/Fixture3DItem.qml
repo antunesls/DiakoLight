@@ -278,14 +278,22 @@ Entity
         outDepthCone.spotlightConeMesh = sceneEntity.coneMesh
     }
 
+    // The cones live under the scene root (see setupScattering) but use the
+    // Layers owned by this item as components. C++ unparents this item right
+    // after calling this, which drops those Layers from Qt3D at once, while
+    // destroy() is deferred: unparent the cones now too, otherwise for a frame
+    // they reference dead Layers and UpdateEntityLayersJob crashes
+    // Qt3DRender.dll (loading a project with fixtures in the 3D view)
     function cleanupScattering()
     {
-        if (shadingCone)
-            shadingCone.destroy()
-        if (scatteringCone)
-            scatteringCone.destroy()
-        if (outDepthCone)
-            outDepthCone.destroy()
+        var cones = [ shadingCone, scatteringCone, outDepthCone ]
+        for (var i = 0; i < cones.length; i++)
+        {
+            if (!cones[i])
+                continue
+            cones[i].parent = null
+            cones[i].destroy()
+        }
     }
 
     ShutterAnimator { id: sAnimator }

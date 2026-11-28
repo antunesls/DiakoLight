@@ -64,6 +64,30 @@ Rectangle
         anchors.bottom: parent.bottom
         aspects: ["input", "logic"]
 
+        // Remove the dynamic frame graph branches right away. destroy() alone
+        // is deferred, while MainView3D unparents the fixture entities (and
+        // the Layers they own) immediately: for a frame the LayerFilters
+        // would reference Layers Qt3D already dropped, and FilterLayerEntityJob
+        // dereferences them without a null check (crash in Qt63DRender.dll
+        // when loading another project with the 3D view open)
+        function dropFrameGraphChildren(node)
+        {
+            var children = []
+            var i
+
+            for (i = 0; i < node.childNodes.length; ++i)
+            {
+                if (node.childNodes[i] !== null)
+                    children.push(node.childNodes[i])
+            }
+
+            for (i = 0; i < children.length; ++i)
+            {
+                children[i].parent = null
+                children[i].destroy()
+            }
+        }
+
         function updateFrameGraph(create)
         {
             var ic
@@ -73,17 +97,8 @@ Rectangle
             var fixtures = []
             var fixtureItem
 
-            for (ic = 0; ic < frameGraph.myShadowFrameGraphNode.childNodes.length; ++ic)
-            {
-                if (frameGraph.myShadowFrameGraphNode.childNodes[ic] !== null)
-                    frameGraph.myShadowFrameGraphNode.childNodes[ic].destroy()
-            }
-
-            for (ic = 0; ic < frameGraph.myCameraSelector.childNodes.length; ++ic)
-            {
-                if (frameGraph.myCameraSelector.childNodes[ic] !== null)
-                    frameGraph.myCameraSelector.childNodes[ic].destroy()
-            }
+            dropFrameGraphChildren(frameGraph.myShadowFrameGraphNode)
+            dropFrameGraphChildren(frameGraph.myCameraSelector)
 
             for (ic = 0; ic < sceneEntity.childNodes.length; ++ic)
             {

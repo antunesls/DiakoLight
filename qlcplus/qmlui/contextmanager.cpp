@@ -481,7 +481,7 @@ void ContextManager::setShowFixtureGroups(bool show)
     emit showFixtureGroupsChanged();
 }
 
-void ContextManager::resetContexts()
+void ContextManager::resetContexts(bool refreshViews)
 {
     m_channelsMap.clear();
     resetDumpValues();
@@ -495,6 +495,9 @@ void ContextManager::resetContexts()
     m_editingEnabled = false;
 
     emit environmentSizeChanged();
+
+    if (refreshViews == false)
+        return;
 
     if (m_DMXView->isEnabled())
         m_DMXView->slotRefreshView();
